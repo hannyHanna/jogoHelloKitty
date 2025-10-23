@@ -1,0 +1,98 @@
+/* reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffeef7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* HUD */
+.hud {
+  width: 100%;
+  max-width: 900px;
+  display:flex;
+  justify-content:space-between;
+  padding: 12px 20px;
+  align-items:center;
+}
+.score { font-weight:700; color:#d63384; }
+.instructions { color:#b02e63; font-size:0.95rem; }
+
+/* área do jogo */
+.game {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 14px;
+  background-image: url("cenario.png"); /* coloque aqui seu fundo */
+  background-repeat: repeat-x;
+  background-size: cover;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+/* animação do fundo (opcional) */
+@keyframes moverFundo {
+  from { background-position-x: 0; }
+  to { background-position-x: -1200px; }
+}
+.game { animation: moverFundo 8s linear infinite; }
+
+/* chão */
+.chao {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: rgba(255,255,255,0.15);
+  pointer-events: none;
+}
+
+/* Hello Kitty (usando background-image) */
+.hello-kitty {
+  position: absolute;
+  left: 80px;
+  bottom: 80px; /* mesma base usada no JS (y = 80) */
+  width: 120px;
+  height: 120px;
+  background-image: url("GangKitty-skateJUMP.png"); /* troque pelo seu nome */
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: bottom 0.06s linear;
+  animation: skate 1s steps(2) infinite;
+  z-index: 5;
+}
+
+/* animação de skate */
+@keyframes skate {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+/* obstáculo (estilo padrão) */
+.obstaculo {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  bottom: 90px; /* alinhado ao chão (80) + 10 px */
+  background-image: url("GangKitty-skateJUMP.png"); /* troque se quiser outra imagem */
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 4;
+}
+
+/* responsividade simples */
+@media (max-width: 600px) {
+  .hello-kitty { left: 40px; width: 90px; height: 90px; bottom: 70px; }
+  .obstaculo { width: 50px; height: 50px; bottom: 80px; }
+}
+
+/* se quiser, adiciona estilo do overlay aqui (mas você já tem page separada) */

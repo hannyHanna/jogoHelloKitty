@@ -1,0 +1,81 @@
+/* Reset e base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  background-color: #ffe6f2;
+  background-image: url("New Piskel.png"); /* 🌸 Aqui tu pode colocar o cenário de fundo da tela inicial */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Comic Sans MS', cursive;
+}
+
+/* container principal */
+.container {
+  background-color: rgba(255, 240, 245, 0.8);
+  padding: 40px 60px;
+  border-radius: 30px;
+  box-shadow: 0 0 25px rgba(255, 182, 193, 0.6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 🌈 Espaço pro título da Hello Kitty */
+.titulo {
+  margin-bottom: 40px;
+}
+
+.titulo img {
+  width: 350px; /* 🔹 Ajusta o tamanho conforme tua imagem */
+  height: auto;
+  animation: flutuar 3s ease-in-out infinite;
+}
+
+/* Efeito flutuar fofo */
+@keyframes flutuar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Botões do menu */
+.menu button {
+  background-color: #ff69b4;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  padding: 15px 50px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 15px 0;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.5);
+}
+
+.menu button:hover {
+  background-color: #ff3385;
+  transform: scale(1.05);
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .titulo img {
+    width: 250px;
+  }
+  .menu button {
+    padding: 12px 35px;
+    font-size: 1rem;
+  }
+}

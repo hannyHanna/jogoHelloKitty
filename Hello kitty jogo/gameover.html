@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game Over - Hello Kitty Skate</title>
+  <link rel="stylesheet" href="gameover.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>💔 Game Over 💔</h1>
+    <p>Você fez <strong id="finalPoints">0</strong> pontos!</p>
+    <div class="botoes">
+      <button id="tryAgain">Tentar de novo 🩷</button>
+      <button id="backMenu">Voltar ao início 🎀</button>
+    </div>
+  </div>
+
+  <script>
+    // pega score da query string (?score=12)
+    const params = new URLSearchParams(window.location.search);
+    const score = params.get('score') || 0;
+    document.getElementById('finalPoints').textContent = score;
+
+    document.getElementById('tryAgain').addEventListener('click', () => {
+      window.location.href = 'jogo.html';
+    });
+    document.getElementById('backMenu').addEventListener('click', () => {
+      window.location.href = 'inicio.html';
+    });
+  </script>
+</body>
+</html>

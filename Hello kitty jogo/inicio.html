@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Kitty Skate - Início</title>
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 🌸 Espaço para a imagem do título -->
+    <div class="titulo">
+      <img src="New Piskel.png" alt="Hello Kitty Skate" />
+      <!-- substitui o nome do arquivo pelo da tua imagem -->
+    </div>
+
+    <div class="menu">
+      <button id="startGame">🎀 Jogar</button>
+      <button id="credits">💗 Créditos</button>
+    </div>
+  </div>
+
+  <script>
+    // botão pra iniciar o jogo
+    document.getElementById('startGame').addEventListener('click', () => {
+      window.location.href = 'jogo.html';
+    });
+
+    // botão de créditos (pode redirecionar pra outra página ou exibir alerta)
+    document.getElementById('credits').addEventListener('click', () => {
+      alert("Desenvolvido por Hanna e Luís S ");
+    });
+  </script>
+</body>
+</html>
